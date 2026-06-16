@@ -370,7 +370,9 @@ function renderTop(){
   const drive=v.ev_drive?" · "+v.ev_drive:(v.drive_type?" · "+v.drive_type:"");
   $("veh").innerHTML=`<div class="vin mono">${esc(v.vin||"—")}</div><div class="model">${esc(bits||"Vehicle")}${esc(drive)}</div>`;
   const histShown=(s.historical||0)-(s.comm||0);
-  $("chips").innerHTML=`<span class="chip ${s.active?"red":"gray"} tnum">${s.active||0} active</span><span class="chip ${histShown?"amber":"gray"} tnum">${histShown} historical</span><span class="chip gray tnum">${s.modules_reachable||0} of ${s.modules_total||0} online</span>`;
+  const soc=(view&&view.soc);
+  const socChip=(soc!=null)?`<span class="chip tnum" style="color:var(--accent);border-color:var(--accent)" data-tip="HV battery state of charge (BMS 0x2050)">${esc(String(soc))}% charge</span>`:"";
+  $("chips").innerHTML=`<span class="chip ${s.active?"red":"gray"} tnum">${s.active||0} active</span><span class="chip ${histShown?"amber":"gray"} tnum">${histShown} historical</span><span class="chip gray tnum">${s.modules_reachable||0} of ${s.modules_total||0} online</span>${socChip}`;
   $("aiBtn").disabled=!view;
 }
 function renderScanSel(){

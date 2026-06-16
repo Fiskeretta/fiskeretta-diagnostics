@@ -172,10 +172,8 @@ async def read_vin(session: ElmSession, log: Optional[Log] = None) -> str:
 async def read_soc(session: ElmSession, log: Optional[Log] = None) -> Optional[float]:
     """One-shot HV state-of-charge read: BMS (0x7E1) UDS 0x22 DID 0x2050.
 
-    The scaling (raw / 10 = %) is a CANDIDATE from a third-party tool, not yet
-    calibrated against this car's dashboard — verify the returned value against
-    the dash on first connect, then promote 0x2050 from bms_signals.CANDIDATES
-    into bms_signals.BATTERY. Returns percent, or None if the BMS doesn't answer."""
+    Scaling (raw / 10 = %) is calibrated against the dashboard (see
+    bms_signals.BATTERY). Returns percent, or None if the BMS doesn't answer."""
     request_id, response_id = MODULES["bms"]
     try:
         data = await read_data_by_identifier(session, request_id, response_id, 0x2050, log)

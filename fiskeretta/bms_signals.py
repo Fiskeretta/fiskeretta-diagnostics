@@ -46,11 +46,13 @@ IDENTIFICATION = {
     0xF18C: ("Serial number", _ascii, None),
 }
 
-# Battery / live-data signals go here once a DID is discovered AND its scaling is
-# calibrated against THIS car's dashboard. Empty by design — do not guess scalings.
-# Promote a CANDIDATE here (dropping the "(unverified)" suffix) once its value has
-# been confirmed against the dash on the car.
-BATTERY: dict = {}
+# Battery / live-data signals: confirmed DID + scaling, calibrated against THIS
+# car's dashboard. Promote a CANDIDATE here (dropping the "(unverified)" suffix)
+# once its value has been confirmed on the car.
+#   0x2050 SoC: calibrated 2026-06-16 — read 0x034B (843) → 84.3 %, matched the dash.
+BATTERY = {
+    0x2050: ("HV State of Charge", _scaled_u16(10), "%"),   # BMS 0x7E1
+}
 
 # Candidate signals lifted from a third-party Ocean tool ("UNFISKERED GO"): the
 # DID + scaling come from a working tool but have NOT been calibrated against this
@@ -58,7 +60,6 @@ BATTERY: dict = {}
 # step is to read the DID and confirm the value matches the dashboard, then move it
 # into BATTERY. See ~/wiki/fisker and the ocean-bms-did-sources note.
 CANDIDATES = {
-    0x2050: ("HV State of Charge (unverified)", _scaled_u16(10), "%"),     # BMS 0x7E1
     0xEFF9: ("12 V auxiliary (unverified)", _scaled_u16(1000), "V"),       # global env DID
     0x3409: ("Odometer (unverified)", _scaled_u32(100), "km"),            # BCM 0x7C1
 }

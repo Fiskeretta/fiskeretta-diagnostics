@@ -67,16 +67,17 @@ def test_decode_hex_wrapper():
     assert bms_signals.decode_hex("9999", "00") is None
 
 
-def test_battery_map_empty_no_guessed_scalings():
-    # guard: no battery DID scalings should be committed until calibrated against
-    # this car. Unverified candidates live in CANDIDATES, not BATTERY.
-    assert bms_signals.BATTERY == {}
+def test_battery_holds_only_calibrated_signals():
+    # BATTERY is for dash-calibrated signals; unverified ones stay in CANDIDATES.
+    assert 0x2050 in bms_signals.BATTERY  # SoC, calibrated 2026-06-16
+    assert all("unverified" not in name.lower()
+               for name, _d, _u in bms_signals.BATTERY.values())
 
 
-def test_candidate_soc_decodes_percent():
+def test_soc_decodes_percent():
     # BMS 0x2050, raw 0x0392 = 914 -> 91.4 %
     d = bms_signals.decode(0x2050, b"\x03\x92")
-    assert d == {"name": "HV State of Charge (unverified)", "value": 91.4, "unit": "%"}
+    assert d == {"name": "HV State of Charge", "value": 91.4, "unit": "%"}
 
 
 def test_candidate_aux_and_odometer():

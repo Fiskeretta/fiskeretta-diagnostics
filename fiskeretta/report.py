@@ -136,6 +136,18 @@ async def build_scan_result(session, log=None, progress=None) -> dict:
     report = await uds.read_all_dtcs(session, log=None, targets=targets, progress=progress)
     result = build_from_report(report, vehicle, labels=labels, not_reached_list=registry.not_reached())
 
+    # HV state of charge (BMS 0x7E1 DID 0x2050) — shown in the header. Best-effort:
+    # a no-answer or error must never fail the scan.
+    try:
+        soc = await uds.read_soc(session, log=None)
+        if soc is not None:
+            result["soc"] = soc
+            if log:
+                log(f"HV State of Charge: {soc}%")
+    except Exception as exc:
+        if log:
+            log(f"SoC read skipped: {exc}")
+
     s = result["summary"]
     if log:
         log(f"Scan complete — {s['active']} active, {s['historical']} historical "
