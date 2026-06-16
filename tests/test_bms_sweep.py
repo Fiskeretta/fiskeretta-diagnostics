@@ -68,5 +68,39 @@ def test_decode_hex_wrapper():
 
 
 def test_battery_map_empty_no_guessed_scalings():
-    # guard: no battery DID scalings should be committed until calibrated
+    # guard: no battery DID scalings should be committed until calibrated against
+    # this car. Unverified candidates live in CANDIDATES, not BATTERY.
     assert bms_signals.BATTERY == {}
+
+
+def test_candidate_soc_decodes_percent():
+    # BMS 0x2050, raw 0x0392 = 914 -> 91.4 %
+    d = bms_signals.decode(0x2050, b"\x03\x92")
+    assert d == {"name": "HV State of Charge (unverified)", "value": 91.4, "unit": "%"}
+
+
+def test_candidate_aux_and_odometer():
+    assert bms_signals.decode(0xEFF9, b"\x34\xBC")["value"] == 13.5      # 13500 / 1000 V
+    assert bms_signals.decode(0x3409, b"\x00\x22\xA1\xCC")["value"] == 22696.4  # / 100 km
+
+
+def test_candidate_short_data_returns_none():
+    assert bms_signals.decode(0x2050, b"\x03") is None        # needs 2 bytes
+    assert bms_signals.decode(0x3409, b"\x00\x22") is None     # needs 4 bytes
+
+
+def test_candidates_are_flagged_unverified():
+    # guard: every candidate must advertise that its scaling is uncalibrated,
+    # so nothing gets promoted into BATTERY without dropping the marker.
+    for name, _dec, _unit in bms_signals.CANDIDATES.values():
+        assert "unverified" in name.lower()
+
+
+def test_read_soc_one_shot():
+    s = FakeSession({"222050": "62 20 50 03 92"})
+    assert asyncio.run(uds.read_soc(s)) == 91.4
+    assert "ATSH7E1" in s.sent  # addressed the BMS
+
+
+def test_read_soc_no_answer_returns_none():
+    assert asyncio.run(uds.read_soc(FakeSession({}))) is None

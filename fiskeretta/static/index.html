@@ -214,7 +214,7 @@ let liveResult=null, view=null, viewingSaved=false, viewingSavedId=null, savedSc
 let cur="active", sortKey="code", sortDir=1, logBuf=[], lastDiscovery=[], lastMonitor=[];
 let showComm=false;
 let lastHistory=[], histSel=null, diffCache={};
-let lastGenericObd=null, lastDidSweep=null, didRange={start:"F180",end:"F1FF"};
+let lastGenericObd=null, lastDidSweep=null, didRange={start:"2000",end:"20FF"};
 
 const NAV=[["active","Active faults"],["historical","Historical"],["healthy","Healthy"],["unreachable","Unreachable"],["history","History"],["log","Activity log"],["tools","Tools"]];
 
@@ -742,8 +742,8 @@ function startGenericObd(){ if(connected&&!busy) sendMsg({command:"generic_obd"}
 window.startGenericObd=startGenericObd;
 function startBmsSweep(){
   if(!connected||busy) return;
-  const st=(($("didStart")&&$("didStart").value)||"F180").trim();
-  const en=(($("didEnd")&&$("didEnd").value)||"F1FF").trim();
+  const st=(($("didStart")&&$("didStart").value)||"2000").trim();
+  const en=(($("didEnd")&&$("didEnd").value)||"20FF").trim();
   didRange={start:st,end:en};
   sendMsg({command:"bms_sweep", start:st, end:en});
 }

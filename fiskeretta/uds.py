@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from . import dtc_catalog
+from . import bms_signals, dtc_catalog
 from .core import ElmSession, Log
 
 # Module CAN ID pairs (request -> response), decoded from FiskerDBC.dbc
@@ -33,6 +33,7 @@ MODULES = {
     "piu":     (0x791, 0x799),
     "vsp":     (0x7C6, 0x7CE),
     "mcu_f":   (0x786, 0x78E),
+    "bms":     (0x7E1, 0x7E9),  # HV battery — SoC lives at DID 0x2050 (see read_soc)
 }
 
 POSITIVE_RESPONSE_OFFSET = 0x40  # UDS positive response service ID = request + 0x40
@@ -166,6 +167,22 @@ async def read_vin(session: ElmSession, log: Optional[Log] = None) -> str:
     request_id, response_id = MODULES["gateway"]
     data = await read_data_by_identifier(session, request_id, response_id, 0xF190, log)
     return data.decode("ascii", errors="replace").strip()
+
+
+async def read_soc(session: ElmSession, log: Optional[Log] = None) -> Optional[float]:
+    """One-shot HV state-of-charge read: BMS (0x7E1) UDS 0x22 DID 0x2050.
+
+    The scaling (raw / 10 = %) is a CANDIDATE from a third-party tool, not yet
+    calibrated against this car's dashboard — verify the returned value against
+    the dash on first connect, then promote 0x2050 from bms_signals.CANDIDATES
+    into bms_signals.BATTERY. Returns percent, or None if the BMS doesn't answer."""
+    request_id, response_id = MODULES["bms"]
+    try:
+        data = await read_data_by_identifier(session, request_id, response_id, 0x2050, log)
+    except (UdsError, asyncio.TimeoutError):
+        return None
+    dec = bms_signals.decode(0x2050, data)
+    return dec["value"] if dec else None
 
 
 @dataclass

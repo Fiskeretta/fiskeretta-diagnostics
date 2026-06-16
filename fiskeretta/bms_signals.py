@@ -19,6 +19,23 @@ def _ascii(data: bytes) -> str:
     return "".join(c for c in data.decode("ascii", errors="ignore") if c.isprintable()).strip()
 
 
+def _scaled_u16(divisor: float, ndigits: int = 1):
+    """Decode the first 2 bytes as a big-endian unsigned int / divisor."""
+    def dec(d: bytes):
+        if len(d) < 2:
+            raise ValueError("need 2 bytes")
+        return round(int.from_bytes(d[:2], "big") / divisor, ndigits)
+    return dec
+
+
+def _scaled_u32(divisor: float, ndigits: int = 1):
+    def dec(d: bytes):
+        if len(d) < 4:
+            raise ValueError("need 4 bytes")
+        return round(int.from_bytes(d[:4], "big") / divisor, ndigits)
+    return dec
+
+
 # Confirmed, calibrated signals: did -> (name, decoder, unit).
 IDENTIFICATION = {
     0xF190: ("VIN", _ascii, None),
@@ -30,12 +47,23 @@ IDENTIFICATION = {
 }
 
 # Battery / live-data signals go here once a DID is discovered AND its scaling is
-# calibrated against the dashboard. Empty by design — do not guess scalings.
-# Example shape once confirmed:
-#   0xXXXX: ("HV State of Charge", lambda d: round(d[0] / 2.55, 1), "%"),
+# calibrated against THIS car's dashboard. Empty by design — do not guess scalings.
+# Promote a CANDIDATE here (dropping the "(unverified)" suffix) once its value has
+# been confirmed against the dash on the car.
 BATTERY: dict = {}
 
-KNOWN = {**IDENTIFICATION, **BATTERY}
+# Candidate signals lifted from a third-party Ocean tool ("UNFISKERED GO"): the
+# DID + scaling come from a working tool but have NOT been calibrated against this
+# car yet. Names carry "(unverified)" so the sweep table flags them — the on-car
+# step is to read the DID and confirm the value matches the dashboard, then move it
+# into BATTERY. See ~/wiki/fisker and the ocean-bms-did-sources note.
+CANDIDATES = {
+    0x2050: ("HV State of Charge (unverified)", _scaled_u16(10), "%"),     # BMS 0x7E1
+    0xEFF9: ("12 V auxiliary (unverified)", _scaled_u16(1000), "V"),       # global env DID
+    0x3409: ("Odometer (unverified)", _scaled_u32(100), "km"),            # BCM 0x7C1
+}
+
+KNOWN = {**IDENTIFICATION, **BATTERY, **CANDIDATES}
 
 
 def decode(did: int, data: bytes) -> Optional[dict]:

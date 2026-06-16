@@ -538,8 +538,8 @@ async def run_bms_sweep(ws, log, payload) -> None:
     """Sweep UDS 0x22 DIDs on the BMS (default 0x7E1) to discover live-data
     signals. Range is configurable; one sweep is capped at 4096 DIDs."""
     try:
-        start = int(str(payload.get("start", "F180")), 16)
-        end = int(str(payload.get("end", "F1FF")), 16)
+        start = int(str(payload.get("start", "2000")), 16)
+        end = int(str(payload.get("end", "20FF")), 16)
     except (TypeError, ValueError):
         log("Bad DID range — use hex like F180.")
         return
