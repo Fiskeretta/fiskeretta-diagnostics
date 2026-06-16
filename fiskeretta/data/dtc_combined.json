@@ -145,11 +145,13 @@
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
-"12648449": {
-"j2012": "U010001",
-"module": "ESP",
-"description": "ComScl: PDU Motor_14- Timeout error",
-"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"13631488": {
+"j2012": "U100000",
+"module": "VCU",
+"description": "U100000 EV-CAN bus-off — controller stopped after repeated bus errors.",
+"cause": "Bus-off count reached the threshold (3) defined by the CAN-FD spec.",
+"repair": "Inspect the CAN harness between the affected ECUs.",
+"trigger": "Clears once no bus-off is detected.",
 "sources": "list"
 },
 "1048587": {
@@ -2010,6 +2012,20 @@
 "page": 1751,
 "sources": "manual"
 },
+"6586529": {
+"j2012": "C2480A1",
+"module": "ESP",
+"description": "C2480A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6586531": {
+"j2012": "C2480A3",
+"module": "ESP",
+"description": "C2480A3 ESP valve-driver ASIC fault — short between valve coils/output channels, or a general fault (diagnostic-line loss, power-ground loss, over-temperature, over-current).",
+"cause": "Flagged by the cyclic low-/high-side valve-driver circuit test.",
+"sources": "list"
+},
 "6586533": {
 "j2012": "C2480A5",
 "module": "ESP",
@@ -2022,6 +2038,20 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1754,
 "sources": "manual"
+},
+"6586532": {
+"j2012": "C2480A4",
+"module": "ESP",
+"description": "C2480A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6586534": {
+"j2012": "C2480A6",
+"module": "ESP",
+"description": "C2480A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "13713649": {
 "j2012": "U1140F1",
@@ -3125,6 +3155,20 @@
 "page": 1756,
 "sources": "manual"
 },
+"6586785": {
+"j2012": "C2481A1",
+"module": "ESP",
+"description": "C2481A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6586786": {
+"j2012": "C2481A2",
+"module": "ESP",
+"description": "C2481A2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "6586787": {
 "j2012": "C2481A3",
 "module": "ESP",
@@ -3137,6 +3181,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1759,
 "sources": "manual"
+},
+"6586788": {
+"j2012": "C2481A4",
+"module": "ESP",
+"description": "C2481A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
 },
 "6586789": {
 "j2012": "C2481A5",
@@ -3156,6 +3207,13 @@
 "module": "ESP",
 "description": "CAN-Driver: Timeout caused by HW-Error (CAN- Controller configuration failed)",
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
+},
+"6586790": {
+"j2012": "C2481A6",
+"module": "ESP",
+"description": "C2481A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
 "sources": "list"
 },
 "5243306": {
@@ -4423,6 +4481,34 @@
 "page": 2547,
 "sources": "manual"
 },
+"6587041": {
+"j2012": "C2482A1",
+"module": "ESP",
+"description": "C2482A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6587042": {
+"j2012": "C2482A2",
+"module": "ESP",
+"description": "C2482A2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
+"6587044": {
+"j2012": "C2482A4",
+"module": "ESP",
+"description": "C2482A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6587046": {
+"j2012": "C2482A6",
+"module": "ESP",
+"description": "C2482A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
+},
 "9437319": {
 "j2012": "B100087",
 "module": "TRM",
@@ -5546,6 +5632,20 @@
 "page": 1770,
 "sources": "manual"
 },
+"6587297": {
+"j2012": "C2483A1",
+"module": "ESP",
+"description": "C2483A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6587298": {
+"j2012": "C2483A2",
+"module": "ESP",
+"description": "C2483A2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "6587299": {
 "j2012": "C2483A3",
 "module": "ESP",
@@ -5559,6 +5659,13 @@
 "page": 1773,
 "sources": "manual"
 },
+"6587300": {
+"j2012": "C2483A4",
+"module": "ESP",
+"description": "C2483A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
 "6587301": {
 "j2012": "C2483A5",
 "module": "ESP",
@@ -5571,6 +5678,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1775,
 "sources": "manual"
+},
+"6587302": {
+"j2012": "C2483A6",
+"module": "ESP",
+"description": "C2483A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "13714417": {
 "j2012": "U1143F1",
@@ -6352,6 +6466,13 @@
 "page": 4012,
 "sources": "manual+list"
 },
+"6587552": {
+"j2012": "C2484A0",
+"module": "ESP",
+"description": "C2484A0 Valve-driver silent self-test (SVDT) did not stop as expected.",
+"cause": "Cyclic SVDT execution failed to stop in hardware.",
+"sources": "list"
+},
 "6587553": {
 "j2012": "C2484A1",
 "module": "ESP",
@@ -6416,6 +6537,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 4286,
 "sources": "manual"
+},
+"6587554": {
+"j2012": "C2484A2",
+"module": "ESP",
+"description": "C2484A2 Valve-coil resistance-measurement path fault — coil resistance cannot be measured.",
+"cause": "Flagged by the cyclic Valve-Coil-Resistance Measurement (VCRM).",
+"sources": "list"
 },
 "10634496": {
 "j2012": "B224500",
@@ -6516,6 +6644,15 @@
 "module": "iBooster",
 "description": "FW set in case of temperature degradation level2",
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
+},
+"13631744": {
+"j2012": "U100100",
+"module": "VCU",
+"description": "U100100 Inverter-CAN bus-off — controller stopped after repeated bus errors.",
+"cause": "Bus-off count reached the threshold (3) defined by the CAN-FD spec.",
+"repair": "Inspect the CAN harness between the affected ECUs.",
+"trigger": "Clears once no bus-off is detected.",
 "sources": "list"
 },
 "13107457": {
@@ -7745,6 +7882,13 @@
 "page": 1234,
 "sources": "manual"
 },
+"6588065": {
+"j2012": "C2486A1",
+"module": "ESP",
+"description": "C2486A1 System-IC BIST state machine started by an out-of-spec BIST command.",
+"cause": "Fail-safe logic test: the watchdog tripped on a wrong BIST command value.",
+"sources": "list"
+},
 "6588066": {
 "j2012": "C2486A2",
 "module": "ESP",
@@ -7823,6 +7967,13 @@
 "page": 1241,
 "sources": "manual"
 },
+"6588068": {
+"j2012": "C2486A4",
+"module": "ESP",
+"description": "C2486A4 System-IC error-pin counter does not increment on error-pin events (or decouple bits not reset).",
+"cause": "Fail-safe logic test pulsed the error pin to check the counter.",
+"sources": "list"
+},
 "6588073": {
 "j2012": "C2486A9",
 "module": "ESP",
@@ -7874,6 +8025,27 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1246,
 "sources": "manual"
+},
+"6588069": {
+"j2012": "C2486A5",
+"module": "ESP",
+"description": "C2486A5 System-IC watchdog fault counter exceeded, or fails to increment on bad messages.",
+"cause": "Initial enable-line test found the electrical enable cannot be switched off by software.",
+"sources": "list"
+},
+"6588072": {
+"j2012": "C2486A8",
+"module": "ESP",
+"description": "C2486A8 Watchdog status check fails during the fail-safe logic test (wrong status from the system IC).",
+"cause": "Watchdog status feedback did not match the expected pattern for the sub-test.",
+"sources": "list"
+},
+"6588077": {
+"j2012": "C2486AD",
+"module": "ESP",
+"description": "C2486AD Continuous enable monitor detected a missing (low) hydraulic/electrical enable signal.",
+"cause": "After the fail-safe logic test, an enable line read low when it should stay high.",
+"sources": "list"
 },
 "394986": {
 "j2012": "P0606EA",
@@ -8998,17 +9170,17 @@
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
+"12648449": {
+"j2012": "U010001",
+"module": "ESP",
+"description": "ComScl: PDU Motor_14- Timeout error",
+"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
+},
 "65537": {
 "j2012": "P010001",
 "module": "ESP",
 "description": "ComScl: PDU Motor_18- Timeout error",
-"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
-"sources": "list"
-},
-"362496": {
-"j2012": "P058800",
-"module": "iBooster",
-"description": "Rotation Position Sensor, Cos+ or Cos-signal too low",
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
@@ -10295,6 +10467,13 @@
 "page": 4312,
 "sources": "manual"
 },
+"6523302": {
+"j2012": "C2389A6",
+"module": "iBooster",
+"description": "C2389A6 iBooster DTS-signal plausibility fault — magnetic-field-strength vs stroke signal (checked after assembly).",
+"cause": "LiPS-sensor field strength and stroke signal compared against known-good parts.",
+"sources": "list"
+},
 "14221410": {
 "j2012": "U190062",
 "module": "DSMC",
@@ -10589,6 +10768,15 @@
 "trigger": "Monitor when Monitor type Monitor rate Voltage supply of BCM is in the range of 9-16V High beam function active for 100ms Continuous 15ms Trigger Reset Age",
 "page": 492,
 "sources": "manual+list"
+},
+"13632000": {
+"j2012": "U100200",
+"module": "VCU",
+"description": "U100200 Chassis-CAN bus-off — controller stopped after repeated bus errors.",
+"cause": "Bus-off count reached the threshold (3) defined by the CAN-FD spec.",
+"repair": "Inspect the CAN harness between the affected ECUs.",
+"trigger": "Clears once no bus-off is detected.",
+"sources": "list"
 },
 "6343190": {
 "j2012": "C20CA16",
@@ -13340,6 +13528,20 @@
 "page": 841,
 "sources": "manual"
 },
+"6585249": {
+"j2012": "C247BA1",
+"module": "ESP",
+"description": "C247BA1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6585250": {
+"j2012": "C247BA2",
+"module": "ESP",
+"description": "C247BA2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "14208521": {
 "j2012": "U18CE09",
 "module": "DSMC",
@@ -13450,6 +13652,20 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 2395,
 "sources": "manual"
+},
+"6585252": {
+"j2012": "C247BA4",
+"module": "ESP",
+"description": "C247BA4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6585254": {
+"j2012": "C247BA6",
+"module": "ESP",
+"description": "C247BA6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "1150497": {
 "j2012": "P118E21",
@@ -14126,6 +14342,15 @@
 "trigger": "Monitor when Monitor type Monitor rate no condition CYCLIC 400 Trigger Reset Age Resistance above the maximum limit Resistance below the maximum limit NO",
 "page": 111,
 "sources": "manual+list"
+},
+"13632256": {
+"j2012": "U100300",
+"module": "VCU",
+"description": "U100300 Brake-CAN bus-off — controller stopped after repeated bus errors.",
+"cause": "Bus-off count reached the threshold (3) defined by the CAN-FD spec.",
+"repair": "Inspect the CAN harness between the affected ECUs.",
+"trigger": "Clears once no bus-off is detected.",
+"sources": "list"
 },
 "14126878": {
 "j2012": "U178F1E",
@@ -19741,6 +19966,15 @@
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
+"13632512": {
+"j2012": "U100400",
+"module": "VCU",
+"description": "U100400 Front-camera-CAN bus-off — controller stopped after repeated bus errors.",
+"cause": "Bus-off count reached the threshold (3) defined by the CAN-FD spec.",
+"repair": "Inspect the CAN harness between the affected ECUs.",
+"trigger": "Clears once no bus-off is detected.",
+"sources": "list"
+},
 "4195329": {
 "j2012": "C000401",
 "module": "ESP",
@@ -19781,6 +20015,13 @@
 "j2012": "C000402",
 "module": "ESP",
 "description": "Wrong GateQx(ON/OFF) status feedback of valve driver (driving-stage LowSide) detected.",
+"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
+},
+"362496": {
+"j2012": "P058800",
+"module": "iBooster",
+"description": "Rotation Position Sensor, Cos+ or Cos-signal too low",
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
@@ -24507,6 +24748,13 @@
 "page": 2541,
 "sources": "manual"
 },
+"6527397": {
+"j2012": "C2399A5",
+"module": "iBooster",
+"description": "C2399A5 iBooster system-ASIC over-current — GPIO malfunctioning.",
+"cause": "GPIO switched off but the ASIC over-current bit stayed set.",
+"sources": "list"
+},
 "1169904": {
 "j2012": "P11D9F0",
 "module": "MCU_F",
@@ -25025,6 +25273,15 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 4172,
 "sources": "manual"
+},
+"13638277": {
+"j2012": "U101A85",
+"module": "VCU",
+"description": "U101A85 EV-CAN BMS message alive-counter invalid.",
+"cause": "Alive counter stuck at 0xF, or unchanged for three message cycles.",
+"repair": "Inspect the harness between the VCU and BMS.",
+"trigger": "Clears once the alive counter is valid again.",
+"sources": "list"
 },
 "14244486": {
 "j2012": "U195A86",
@@ -27358,11 +27615,11 @@
 "page": 4133,
 "sources": "manual"
 },
-"5381377": {
-"j2012": "C121D01",
-"module": "ESP",
-"description": "Scl: LWI_Sensorstatus Invalid Value",
-"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"6527396": {
+"j2012": "C2399A4",
+"module": "iBooster",
+"description": "C2399A4 iBooster system-ASIC over-current on a hardware-fixed GPIO that cannot be switched off.",
+"cause": "Over-current reported on a hardware-configured GPIO.",
 "sources": "list"
 },
 "1154308": {
@@ -27392,6 +27649,13 @@
 "page": 1048,
 "sources": "manual+list"
 },
+"5381377": {
+"j2012": "C121D01",
+"module": "ESP",
+"description": "Scl: LWI_Sensorstatus Invalid Value",
+"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
+},
 "4201734": {
 "j2012": "C001D06",
 "module": "ESP",
@@ -27403,13 +27667,6 @@
 "j2012": "C001D01",
 "module": "ESP",
 "description": "General ASIC-Valve-Driver-Failure like, Dx-Loss, PGND-Loss, Freewheeling continuously on, Overtemperatue, Overcurrent detected.",
-"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
-"sources": "list"
-},
-"4201730": {
-"j2012": "C001D02",
-"module": "ESP",
-"description": "Wrong GateQx(ON/OFF) status feedback of valve driver (driving-stage LowSide) detected.",
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
@@ -27436,6 +27693,13 @@
 "subsystem": "ADC_EVENT_BGND_DMA_FAILED ADC_EVENT_WRITE_CFG_FAILED ADC_EVENT_WRITE_CFG_FAILED ADC_EVENT_WRITE_CFG_FAILED ADC_EVENT_CONV_TEST_FAILED ADC_EVENT_CONV_TEST_FAILED ADC_EVENT_CONV_TEST_FAILED DSADC_EVENT_CAL_FAILED DSADC_EVENT_CAL_FAILED INT_EV_CFG_ERR MCU_EV_EDMA_ERROR PREDRV_EVENT_CRC_FAILD PREDRV_EVENT_SPI_FAILD PREDRV_EVENT_SPI_BUSY PREDRV_EVENT_SPI_FAILD PREDRV_EVENT_ENQUEUE_FAILD PREDRV_EVENT_SPI_FAILD PREDRV_EVENT_SPI_BUSY PREDRV_EVENT_FAILD PREDRV_EVENT_BUSY PREDRV_EVENT_ENQUEUE_FAILD PREDRV_EVENT_SPI_FAILD PREDRV_EVENT_SPI_BUSY PREDRV_EVENT_FAILD PREDRV_EVENT_BUSY SAF_SMU_EMS_CFG_FAILED SAF_SMU_INT_FAILED SAF_SMU_HW_CFG_FAILED SAF_SMU_BIST_FAILED SAF_SMU_LOCK_FAILED SAF_SMU_CFG_FAILED SAF_SMU_FSP_INVALID SPI_EVENT_CRC_ERROR SPI_EVENT_CRC_ERROR",
 "page": 3255,
 "sources": "manual"
+},
+"4201730": {
+"j2012": "C001D02",
+"module": "ESP",
+"description": "Wrong GateQx(ON/OFF) status feedback of valve driver (driving-stage LowSide) detected.",
+"trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
+"sources": "list"
 },
 "4201732": {
 "j2012": "C001D04",
@@ -28686,6 +28950,20 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 2851,
 "sources": "manual"
+},
+"6577826": {
+"j2012": "C245EA2",
+"module": "ESP",
+"description": "C245EA2 EPB H-bridge low-current path stuck OFF — cannot supply during the parking-brake supply self-test.",
+"cause": "Low-current path of the EPB H-bridge supply is stuck off.",
+"sources": "list"
+},
+"6577827": {
+"j2012": "C245EA3",
+"module": "ESP",
+"description": "C245EA3 EPB H-bridge low-current path stuck ON — reduced clamping power (RCP) no longer possible.",
+"cause": "Low-current path of the EPB H-bridge is stuck on.",
+"sources": "list"
 },
 "14303879": {
 "j2012": "U1A4287",
@@ -31824,6 +32102,13 @@
 "trigger": "Monitor when Monitor type Monitor rate 1. 50ms after the controller is powered on 2. The low voltage power supply voltage is higher than 7V Continuous 20ms Trigger Reset Age The voltage of PCB temperature sensor is higher than 4.95V or lower than 0.05V for 1s PCB temperature sensor voltage is lower than 4.95V and higher than 0.05V for 1s 40",
 "sources": "list"
 },
+"6586272": {
+"j2012": "C247FA0",
+"module": "ESP",
+"description": "C247FA0 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
+},
 "352800": {
 "j2012": "P056220",
 "module": "ESP",
@@ -31852,6 +32137,13 @@
 "trigger": "Monitor when Monitor type Monitor rate Trigger Reset Age",
 "sources": "list"
 },
+"6586274": {
+"j2012": "C247FA2",
+"module": "ESP",
+"description": "C247FA2 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
 "8397355": {
 "j2012": "B00222B",
 "module": "ACU",
@@ -31868,6 +32160,13 @@
 "trigger": "Monitor when Monitor type Monitor rate no condition ONCE Trigger Reset Age Two squibs are shorted together. No coupling between any two squib lines NO",
 "page": 133,
 "sources": "manual+list"
+},
+"6586275": {
+"j2012": "C247FA3",
+"module": "ESP",
+"description": "C247FA3 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
 },
 "14213682": {
 "j2012": "U18E232",
@@ -31909,6 +32208,13 @@
 "page": 3859,
 "sources": "manual+list"
 },
+"6586277": {
+"j2012": "C247FA5",
+"module": "ESP",
+"description": "C247FA5 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
 "10624273": {
 "j2012": "B221D11",
 "module": "BCM",
@@ -31924,6 +32230,13 @@
 "trigger": "Monitor when Monitor type Monitor rate Voltage supply of BCM is in the range of 9-16V Brake light function active for 100ms Continuous 15ms Trigger Reset Age",
 "page": 508,
 "sources": "manual+list"
+},
+"6586279": {
+"j2012": "C247FA7",
+"module": "ESP",
+"description": "C247FA7 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "10707526": {
 "j2012": "B236246",
@@ -32707,6 +33020,13 @@
 "limp": "Part of ICC function fails Record DTC.",
 "repair": "Check the node and confirm whether other nodes in the same network segment have the same DTC. If other nodes in the same network segment have not the same DTC,this node is normal,please replace ICC.",
 "trigger": "Monitor when Monitor type Monitor rate 1. 2s after ACC ON 2. Vehicle voltage is between 9v and 16v 3. No busoff Continuous 10ms Trigger Reset Age Continuous 10 signal period without receiving any minimal ID message of minimal cycle sent by this node. One minimal ID message of minimal cycle message with any ID of this node is received once. 40 Ignition cycles",
+"sources": "list"
+},
+"6579104": {
+"j2012": "C2463A0",
+"module": "ESP",
+"description": "C2463A0 Too many EEPROM write/erase requests within one ignition cycle.",
+"cause": "Write/erase requests exceeded the configured per-block limit inside a 250 ms window.",
 "sources": "list"
 },
 "353187": {
@@ -33860,6 +34180,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1355,
 "sources": "manual"
+},
+"6579617": {
+"j2012": "C2465A1",
+"module": "ESP",
+"description": "C2465A1 Brake pressure sensor 1 line fault — short to ground, or open sensor supply/signal line.",
+"cause": "Pressure-sensor-1 line shorted to ground or interrupted.",
+"sources": "list"
 },
 "6579618": {
 "j2012": "C2465A2",
@@ -35870,6 +36197,13 @@
 "page": 4145,
 "sources": "manual+list"
 },
+"6580132": {
+"j2012": "C2467A4",
+"module": "ESP",
+"description": "C2467A4 Reference-force-pressure (RFP) self-test aborted too often due to external conditions (under-voltage, load dump).",
+"cause": "Test-timeout monitor saw repeated aborts caused by external conditions.",
+"sources": "list"
+},
 "14248326": {
 "j2012": "U196986",
 "module": "ESP",
@@ -36425,6 +36759,13 @@
 "page": 1377,
 "sources": "manual"
 },
+"6580897": {
+"j2012": "C246AA1",
+"module": "ESP",
+"description": "C246AA1 Wheel-speed-sensor hardware self-test in the system IC fails (defective transistors/comparators or timing).",
+"cause": "System-IC wheel-speed-sensor hardware test reported erroneous.",
+"sources": "list"
+},
 "6580898": {
 "j2012": "C246AA2",
 "module": "ESP",
@@ -36912,6 +37253,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1787,
 "sources": "manual"
+},
+"6581158": {
+"j2012": "C246BA6",
+"module": "ESP",
+"description": "C246BA6 Front-left wheel-speed-sensor test failure — supply short to battery, sensor-to-sensor short, or line fault.",
+"cause": "Multi-IC wheel-speed-sensor test detected a front-left (WSS_FL) line fault.",
+"sources": "list"
 },
 "6581159": {
 "j2012": "C246BA7",
@@ -41042,6 +41390,13 @@
 "trigger": "Monitor when Monitor type Monitor rate ECU is awake AND Voltage supply of BCM is in the range of 9-16V continuous 40ms Trigger Reset Age Message: ACU_0x59 Three cycles incorrect Message: ACU_0x59 Two cycles correct After 100 IGN ON to OFF cycles,clear history DTC automatically",
 "page": 643,
 "sources": "manual+list"
+},
+"6582785": {
+"j2012": "C247201",
+"module": "ESP",
+"description": "C247201 Brake pressure too low for the measured pedal travel — hydraulic leak or air in the circuit.",
+"cause": "Brake-system monitor compared pressure against pushrod travel and flagged a hydraulic fault.",
+"sources": "list"
 },
 "10760716": {
 "j2012": "B24320C",
@@ -46462,6 +46817,27 @@
 "page": 2674,
 "sources": "manual"
 },
+"6584481": {
+"j2012": "C2478A1",
+"module": "ESP",
+"description": "C2478A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6584484": {
+"j2012": "C2478A4",
+"module": "ESP",
+"description": "C2478A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6584486": {
+"j2012": "C2478A6",
+"module": "ESP",
+"description": "C2478A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
+},
 "4200449": {
 "j2012": "C001801",
 "module": "ESP",
@@ -47037,6 +47413,20 @@
 "page": 1700,
 "sources": "manual"
 },
+"6584737": {
+"j2012": "C2479A1",
+"module": "ESP",
+"description": "C2479A1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6584738": {
+"j2012": "C2479A2",
+"module": "ESP",
+"description": "C2479A2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "1161635": {
 "j2012": "P11B9A3",
 "module": "MCU_F",
@@ -47075,6 +47465,20 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1705,
 "sources": "manual"
+},
+"6584740": {
+"j2012": "C2479A4",
+"module": "ESP",
+"description": "C2479A4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6584742": {
+"j2012": "C2479A6",
+"module": "ESP",
+"description": "C2479A6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "6346500": {
 "j2012": "C20D704",
@@ -47792,6 +48196,34 @@
 "page": 1707,
 "sources": "manual"
 },
+"6584993": {
+"j2012": "C247AA1",
+"module": "ESP",
+"description": "C247AA1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6584994": {
+"j2012": "C247AA2",
+"module": "ESP",
+"description": "C247AA2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
+"6584995": {
+"j2012": "C247AA3",
+"module": "ESP",
+"description": "C247AA3 ESP valve-driver ASIC fault — short between valve coils/output channels, or a general fault (diagnostic-line loss, power-ground loss, over-temperature, over-current).",
+"cause": "Flagged by the cyclic low-/high-side valve-driver circuit test.",
+"sources": "list"
+},
+"6584996": {
+"j2012": "C247AA4",
+"module": "ESP",
+"description": "C247AA4 Leakage current through the valve output-driver stage detected after actuation.",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
 "6584997": {
 "j2012": "C247AA5",
 "module": "ESP",
@@ -47804,6 +48236,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1712,
 "sources": "manual"
+},
+"6584998": {
+"j2012": "C247AA6",
+"module": "ESP",
+"description": "C247AA6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "1168802": {
 "j2012": "P11D5A2",
@@ -50890,6 +51329,20 @@
 "page": 1721,
 "sources": "manual"
 },
+"6585505": {
+"j2012": "C247CA1",
+"module": "ESP",
+"description": "C247CA1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6585506": {
+"j2012": "C247CA2",
+"module": "ESP",
+"description": "C247CA2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "6585507": {
 "j2012": "C247CA3",
 "module": "ESP",
@@ -50923,6 +51376,20 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1726,
 "sources": "manual"
+},
+"6585508": {
+"j2012": "C247CA4",
+"module": "ESP",
+"description": "C247CA4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
+"6585510": {
+"j2012": "C247CA6",
+"module": "ESP",
+"description": "C247CA6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "14106759": {
 "j2012": "U174087",
@@ -51506,6 +51973,20 @@
 "page": 1728,
 "sources": "manual"
 },
+"6585761": {
+"j2012": "C247DA1",
+"module": "ESP",
+"description": "C247DA1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6585762": {
+"j2012": "C247DA2",
+"module": "ESP",
+"description": "C247DA2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
 "6585763": {
 "j2012": "C247DA3",
 "module": "ESP",
@@ -51519,6 +52000,13 @@
 "page": 1731,
 "sources": "manual"
 },
+"6585764": {
+"j2012": "C247DA4",
+"module": "ESP",
+"description": "C247DA4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
+},
 "6585765": {
 "j2012": "C247DA5",
 "module": "ESP",
@@ -51531,6 +52019,13 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1733,
 "sources": "manual"
+},
+"6585766": {
+"j2012": "C247DA6",
+"module": "ESP",
+"description": "C247DA6 ESP valve-driver logic self-test (LBIST) failure, including the high-/low-side ADC built-in self-test.",
+"cause": "Flagged by the cyclic valve-driver logical self-test (LVBIST).",
+"sources": "list"
 },
 "4537854": {
 "j2012": "C053DFE",
@@ -51932,6 +52427,34 @@
 "note": "Ensure the customer has not installed any unauthorized accessories (e.g., Speakers, Power Horns, Headlights, etc.).",
 "page": 1735,
 "sources": "manual"
+},
+"6586017": {
+"j2012": "C247EA1",
+"module": "ESP",
+"description": "C247EA1 ESP valve-driver ASIC general fault — diagnostic-line loss, power-ground loss, stuck freewheeling, over-temperature or over-current.",
+"cause": "Flagged by the continuous Basic Valve-Driver Monitor (BVDM).",
+"sources": "list"
+},
+"6586018": {
+"j2012": "C247EA2",
+"module": "ESP",
+"description": "C247EA2 ESP valve-driver reports wrong gate on/off status feedback on the low-side driving stage.",
+"cause": "Flagged by the Valve-Actuation Monitor (gate on/off, PWM and high/low-side compare feedback).",
+"sources": "list"
+},
+"6586019": {
+"j2012": "C247EA3",
+"module": "ESP",
+"description": "C247EA3 ESP valve-driver ASIC fault — short between valve coils/output channels, or a general fault (diagnostic-line loss, power-ground loss, over-temperature, over-current).",
+"cause": "Flagged by the cyclic low-/high-side valve-driver circuit test.",
+"sources": "list"
+},
+"6586020": {
+"j2012": "C247EA4",
+"module": "ESP",
+"description": "C247EA4 ESP valve-driver ASIC fault — crosstalk or stuck-at in an actuation register, or unexpected driver feedback (open-load, under-current, gate on/off).",
+"cause": "Flagged by the cyclic Valve-Actuation-Register Test (VART).",
+"sources": "list"
 },
 "6586021": {
 "j2012": "C247EA5",
