@@ -465,6 +465,7 @@ async def ecu_reset(session: ElmSession, request_id: int, response_id: int,
     await configure_addressing(session, request_id, response_id, log)
     request = f"11{sub:02X}"
     tried_extended = False
+    acked = False
     last = "no response"
     for _ in range(attempts):
         try:
@@ -478,8 +479,9 @@ async def ecu_reset(session: ElmSession, request_id: int, response_id: int,
             return True, "reset accepted"
         if len(payload) >= 3 and payload[0] == 0x7F and payload[1] == 0x11:
             nrc = payload[2]
-            if nrc == 0x78:                 # responsePending — ACK, module finishing
-                last = "pending"
+            if nrc == 0x78:                 # responsePending — the module ACKed and is
+                acked = True                # acting on it. On a hub/gateway the reset now
+                last = "pending"            # reboots it and it goes silent — that's success.
                 await asyncio.sleep(0.5)
                 continue
             if not tried_extended:          # real NRC — try an extended session once
@@ -497,6 +499,10 @@ async def ecu_reset(session: ElmSession, request_id: int, response_id: int,
             await asyncio.sleep(0.3)
             continue
         return False, f"unexpected: {payload.hex() if payload else reply.strip()!r}"
+    # Loop exhausted. If the module ACKed (0x78) and then went silent, the reset ran
+    # and took it offline — expected when resetting the gateway/VCU (the car reboots).
+    if acked:
+        return True, "reset accepted — module is rebooting"
     return False, last
 
 

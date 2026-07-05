@@ -58,6 +58,14 @@ def test_ecu_reset_pending_then_ok():
     assert ok is True
 
 
+def test_ecu_reset_ack_then_silence_is_success():
+    # Gateway/VCU case: 0x78 ACK, then the module reboots and goes silent. That's a
+    # successful reset (the car reboots), not a stall — report it as such.
+    s = FakeSession({"1103": ["7F 11 78"]})  # subsequent reads -> NO DATA (rebooting)
+    ok, msg = asyncio.run(uds.ecu_reset(s, 0x7C2, 0x7CA))
+    assert ok is True and "rebooting" in msg
+
+
 def test_read_identification_collects_answered_dids():
     s = FakeSession({
         "22F190": _ascii_resp("62 F1 90", "VCF1EBU24PG007970"),

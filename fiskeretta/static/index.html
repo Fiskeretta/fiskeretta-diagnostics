@@ -696,7 +696,7 @@ function ecuToolsCard(){
   const mods=((view&&view.modules)||[]).filter(m=>m.status!=="not_reached");
   const opts=mods.length?mods.map(m=>`<option value="${esc(m.name)}">${esc(m.label)} (${esc(m.name)})</option>`).join(""):`<option value="">— run a scan first —</option>`;
   return `<div class="tool"><div style="flex:1"><div class="ti">ECU reset &amp; recovery <span style="font-size:11px;color:var(--faint)">(parked car only)</span></div>`+
-    `<div class="td">Restart one control unit (UDS 0x11 — soft restarts its app layer, hard power-cycles it) or run a pre-canned recovery sequence. No coding or writes; the module just reboots. <b style="color:var(--text)">Use only on a parked car.</b> Each action asks you to confirm. A soft VCU reset is the usual fix for a One-Pedal-Drive drop-out (P1014F2).</div>`+
+    `<div class="td">Restart one control unit (UDS 0x11 — soft restarts its app layer, hard power-cycles it) or run a pre-canned recovery sequence. No coding or writes; the module just reboots, and any dash warnings during the reboot clear on restart. <b style="color:var(--text)">Parked car only.</b> <b style="color:var(--amber)">Resetting the VCU / central gateway — which includes the One-Pedal-Drive fix — drops all vehicle communications and will power-cycle the whole car</b> (expected for a gateway reset, not a fault). A soft VCU reset is the usual fix for a One-Pedal-Drive drop-out (P1014F2); each action asks you to confirm.</div>`+
     `<div class="toolbtns" style="margin-top:10px;gap:8px;flex-wrap:wrap">${flowBtns}</div>`+
     `<div class="toolbtns" style="margin-top:10px;gap:8px;align-items:center;flex-wrap:wrap"><select id="ecuSel" style="max-width:240px">${opts}</select>`+
     `<button class="btn ghost" ${gate()} onclick="ecuReset(false)" data-tip="Soft ECU reset — restart the app layer">Soft reset</button>`+
@@ -706,13 +706,21 @@ function ecuToolsCard(){
 function _ecuSel(){ const s=$("ecuSel"); return s&&s.value?{key:s.value,label:s.options[s.selectedIndex].text}:null; }
 function runRecovery(flowKey){
   if(!connected||busy) return;
-  confirmAction("Run this recovery sequence? Each listed module will reboot (UDS reset). Parked car only.",
+  const hubFlows={opd:1,can_bus:1,deep_12v:1};  // sequences that reboot the central gateway/VCU
+  const warn=hubFlows[flowKey]
+    ? "This reboots the central gateway/VCU — it drops all vehicle communications and will power off and reboot the car. Dash warnings (tire pressure, ADAS, …) during the reboot are normal and clear on restart. Car must be safely parked."
+    : "Each listed module will reboot (UDS reset); expect a brief warning light. Parked car only.";
+  confirmAction(warn+" Continue?",
     ()=>sendMsg({command:"recovery_flow",flow:flowKey}),"Run reset","danger");
 }
 function ecuReset(hard){
   if(!connected||busy) return;
   const e=_ecuSel(); if(!e) return;
-  confirmAction(`${hard?"Hard":"Soft"}-reset ${e.label}? The module will reboot. Parked car only.`,
+  const hub=/gateway|vcu/i.test(e.key+" "+e.label);
+  const warn=hub
+    ? `${e.label} is the car's central gateway — resetting it drops all vehicle communications and will power off and reboot the car. Dash warnings during the reboot are normal and clear on restart. Car must be safely parked.`
+    : "The module will reboot; expect a brief warning light. Parked car only.";
+  confirmAction(`${hard?"Hard":"Soft"}-reset ${e.label}? ${warn}`,
     ()=>sendMsg({command:"ecu_reset",module:e.key,hard:hard}),`${hard?"Hard":"Soft"} reset`,"danger");
 }
 function readEcuInfo(){ if(!connected||busy) return; const e=_ecuSel(); if(e) sendMsg({command:"read_identification",module:e.key}); }
