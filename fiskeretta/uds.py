@@ -436,6 +436,22 @@ async def read_all_dtcs(session: ElmSession, log: Optional[Log] = None, targets:
     return report
 
 
+# Plain-language reasons for the negative-response codes an ECUReset can return,
+# so a rejection reads as something actionable instead of a bare hex code.
+_RESET_NRC = {
+    0x33: "module is locked — it needs a manufacturer security unlock we don't have",
+    0x35: "security unlock rejected (invalid key)",
+    0x36: "locked out — too many failed unlock attempts; ignition-cycle and wait",
+    0x22: "conditions not correct — make sure the car is parked with ignition on, then retry",
+    0x12: "this module doesn't support that reset type",
+    0x11: "this module doesn't support reset over diagnostics",
+    0x7E: "reset not allowed in the current session",
+    0x7F: "reset not allowed in the current session",
+    0x31: "reset request out of range for this module",
+    0x13: "malformed request (tool bug — report it)",
+}
+
+
 async def ecu_reset(session: ElmSession, request_id: int, response_id: int,
                     hard: bool = False, log: Optional[Log] = None, attempts: int = 4) -> tuple:
     """UDS 0x11 ECUReset on one module — soft (sub 0x03, application-layer restart)
@@ -474,7 +490,8 @@ async def ecu_reset(session: ElmSession, request_id: int, response_id: int,
                     pass
                 last = f"NRC 0x{nrc:02X}"
                 continue
-            return False, f"rejected (NRC 0x{nrc:02X})"
+            reason = _RESET_NRC.get(nrc)
+            return False, (f"{reason} (NRC 0x{nrc:02X})" if reason else f"rejected (NRC 0x{nrc:02X})")
         if any(err in up for err in _ADAPTER_ERRORS):  # NO DATA / ERROR — often transient
             last = f"adapter: {reply.strip()!r}"
             await asyncio.sleep(0.3)

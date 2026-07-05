@@ -43,6 +43,15 @@ def test_ecu_reset_rejected_tries_extended_session_once():
     assert "1003" in s.sent  # escalated to an extended session before giving up
 
 
+def test_ecu_reset_security_locked_is_explained():
+    # 0x33 securityAccessDenied (the ICC case): persists even after the extended
+    # session, and the message should explain the lock, not just print the code.
+    s = FakeSession({"1103": ["7F 11 33", "7F 11 33"], "1003": "50 03"})
+    ok, msg = asyncio.run(uds.ecu_reset(s, 0x7B1, 0x7B9))
+    assert ok is False
+    assert "NRC 0x33" in msg and "security" in msg.lower()
+
+
 def test_ecu_reset_pending_then_ok():
     s = FakeSession({"1103": ["7F 11 78", "51 03"]})  # 0x78 = responsePending (ACK)
     ok, _ = asyncio.run(uds.ecu_reset(s, 0x7E1, 0x7E9))
