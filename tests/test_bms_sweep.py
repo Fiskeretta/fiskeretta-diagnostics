@@ -121,9 +121,11 @@ def test_read_battery_panel():
         "222094": "62 20 94 08 C3",              # temp 22.4 C
         "222107": "62 21 07 10 19",              # cell 4121 mV
         "222138": "62 21 38 0F B7",              # cell 4023 mV
+        "222137": "62 21 37 00 35",              # glitch: 53 mV — must be dropped
     })
     b = asyncio.run(uds.read_battery(s))
     assert b["soc"] == 80.0
     assert b["pack_v"] == 411.7
+    # 53 mV is out of the plausible cell range → excluded, so min stays 4023.
     assert (b["cell_max_mv"], b["cell_min_mv"], b["cell_spread_mv"]) == (4121, 4023, 98)
     assert (b["temp_max_c"], b["temp_min_c"]) == (22.4, 22.3)

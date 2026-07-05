@@ -188,6 +188,11 @@ async def read_soc(session: ElmSession, log: Optional[Log] = None) -> Optional[f
 # temps (÷100 °C) and per-cell voltages (mV) are observed but not yet calibrated.
 _BATT_TEMP_DIDS = (0x2089, 0x2090, 0x2091, 0x2092, 0x2093, 0x2094)
 _BATT_CELL_DIDS = (0x2107, 0x2108, 0x2109, 0x2117, 0x2136, 0x2137, 0x2138)
+# Plausible resting Li-ion cell range (mV). A cell DID sometimes returns a
+# near-zero/garbage value; anything outside this window is a bad read, not a real
+# cell, and must not poison the min/spread. A truly dead cell (<2 V) wouldn't
+# drive, so the low bound is safe.
+_CELL_MV_MIN, _CELL_MV_MAX = 2000, 5000
 
 
 async def read_battery(session: ElmSession, log: Optional[Log] = None) -> dict:
@@ -213,7 +218,8 @@ async def read_battery(session: ElmSession, log: Optional[Log] = None) -> dict:
     temps = [t / 100 for did in _BATT_TEMP_DIDS if (t := u16(did)) is not None]
     if temps:
         out["temp_max_c"], out["temp_min_c"] = round(max(temps), 1), round(min(temps), 1)
-    cells = [c for did in _BATT_CELL_DIDS if (c := u16(did)) is not None]
+    cells = [c for did in _BATT_CELL_DIDS
+             if (c := u16(did)) is not None and _CELL_MV_MIN <= c <= _CELL_MV_MAX]
     if cells:
         out["cell_max_mv"], out["cell_min_mv"] = max(cells), min(cells)
         out["cell_spread_mv"] = max(cells) - min(cells)
