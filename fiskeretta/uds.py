@@ -183,6 +183,43 @@ async def read_soc(session: ElmSession, log: Optional[Log] = None) -> Optional[f
     return dec["value"] if dec else None
 
 
+# DIDs that make up the HV-battery panel, all on the BMS (0x7E1), one addressing
+# pass. SoC (0x2050) and pack voltage (0x2003) are dash-calibrated; the module
+# temps (÷100 °C) and per-cell voltages (mV) are observed but not yet calibrated.
+_BATT_TEMP_DIDS = (0x2089, 0x2090, 0x2091, 0x2092, 0x2093, 0x2094)
+_BATT_CELL_DIDS = (0x2107, 0x2108, 0x2109, 0x2117, 0x2136, 0x2137, 0x2138)
+
+
+async def read_battery(session: ElmSession, log: Optional[Log] = None) -> dict:
+    """Read the HV-battery panel from the BMS in a single addressing pass: SoC,
+    pack voltage, module temperatures, and the cell-voltage DIDs. Returns a dict
+    with whatever answered (soc, pack_v, temp_max_c, temp_min_c, cell_max_mv,
+    cell_min_mv, cell_spread_mv). All read-only 0x22 reads; missing keys mean that
+    DID didn't respond."""
+    req, resp = MODULES["bms"]
+    dids = [0x2050, 0x2003, *_BATT_TEMP_DIDS, *_BATT_CELL_DIDS]
+    rows = await sweep_dids(session, req, resp, dids, log)
+    got = {int(r["did"], 16): bytes.fromhex(r["raw"]) for r in rows}
+
+    def u16(did):
+        d = got.get(did)
+        return int.from_bytes(d[:2], "big") if d and len(d) >= 2 else None
+
+    out: dict = {}
+    if (v := u16(0x2050)) is not None:
+        out["soc"] = round(v / 10, 1)
+    if (v := u16(0x2003)) is not None:
+        out["pack_v"] = round(v / 10, 1)
+    temps = [t / 100 for did in _BATT_TEMP_DIDS if (t := u16(did)) is not None]
+    if temps:
+        out["temp_max_c"], out["temp_min_c"] = round(max(temps), 1), round(min(temps), 1)
+    cells = [c for did in _BATT_CELL_DIDS if (c := u16(did)) is not None]
+    if cells:
+        out["cell_max_mv"], out["cell_min_mv"] = max(cells), min(cells)
+        out["cell_spread_mv"] = max(cells) - min(cells)
+    return out
+
+
 @dataclass
 class Dtc:
     """A single DTC record: raw 24-bit code + status bitmask.

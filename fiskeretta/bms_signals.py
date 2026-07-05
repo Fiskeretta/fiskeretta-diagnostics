@@ -49,9 +49,12 @@ IDENTIFICATION = {
 # Battery / live-data signals: confirmed DID + scaling, calibrated against THIS
 # car's dashboard. Promote a CANDIDATE here (dropping the "(unverified)" suffix)
 # once its value has been confirmed on the car.
-#   0x2050 SoC: calibrated 2026-06-16 — read 0x034B (843) → 84.3 %, matched the dash.
+#   0x2050 SoC:  calibrated 2026-06-16 — read 0x034B (843) → 84.3 %, matched the dash.
+#   0x2003 pack: confirmed 2026-07-05 — 418.1/416.0/411.7 V at 84.3/82.8/80.0 % SoC,
+#                a straight ~1.5 V/% line, and below every per-cell reading → pack, not cell.
 BATTERY = {
-    0x2050: ("HV State of Charge", _scaled_u16(10), "%"),   # BMS 0x7E1
+    0x2050: ("HV State of Charge", _scaled_u16(10), "%"),    # BMS 0x7E1
+    0x2003: ("HV Pack voltage", _scaled_u16(10), "V"),       # leading u16 ×0.1 V
 }
 
 # Candidate signals lifted from a third-party Ocean tool ("UNFISKERED GO"): the

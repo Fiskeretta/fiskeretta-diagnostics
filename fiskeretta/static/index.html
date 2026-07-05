@@ -43,6 +43,13 @@
   .veh .socbar{width:118px;height:7px;border-radius:4px;background:var(--line);overflow:hidden;flex:none}
   .veh .socfill{height:100%;border-radius:4px;transition:width .45s ease,background .45s ease}
   .veh .soclbl{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .bcard{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 15px;margin-bottom:15px}
+  .bcard-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:10px}
+  .bcard-g{display:flex;flex-wrap:wrap;gap:14px 28px}
+  .bstat{min-width:82px}
+  .bstat .l{font-size:11px;color:var(--dim);margin-bottom:2px}
+  .bstat .v{font-size:16.5px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+  .bstat .s{font-size:10.5px;color:var(--faint);margin-top:1px}
   .topsp{flex:1}
   .scanind{display:none;align-items:center;gap:8px;color:var(--amber);font-size:12.5px;font-weight:600}
   .scanind.show{display:flex}
@@ -469,6 +476,16 @@ $("run").addEventListener("click",()=>{ if(busy){ stopOp(); return; } if(connect
 $("reconnect").addEventListener("click",()=>send("connect"));
 
 /* ---- panels ---- */
+function bstat(l,v,s){return `<div class="bstat"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${s?`<div class="s">${esc(s)}</div>`:""}</div>`;}
+function batteryCard(){
+  const b=(view&&view.battery)||{}, soc=(view&&view.soc);
+  const rows=[];
+  if(soc!=null) rows.push(bstat("State of charge",soc+"%",""));
+  if(b.pack_v!=null) rows.push(bstat("Pack voltage",b.pack_v+" V",""));
+  if(b.cell_max_mv!=null) rows.push(bstat("Cells (high / low)",(b.cell_max_mv/1000).toFixed(2)+" / "+(b.cell_min_mv/1000).toFixed(2)+" V","Δ "+b.cell_spread_mv+" mV"));
+  if(b.temp_max_c!=null) rows.push(bstat("Battery temp",b.temp_max_c+" °C",(b.temp_min_c!=null&&b.temp_min_c!==b.temp_max_c)?("low "+b.temp_min_c+" °C"):""));
+  return rows.length?`<div class="bcard"><div class="bcard-h">HV battery</div><div class="bcard-g">${rows.join("")}</div></div>`:"";
+}
 function renderPanel(){
   const p=$("panel");
   if(!view&&cur!=="log"&&cur!=="tools"&&cur!=="history"){
@@ -481,7 +498,8 @@ function renderPanel(){
     p.innerHTML=`<div class="empty">${msg}</div>`; return;
   }
   const banner=viewingSaved?`<div class="banner">Viewing saved scan · ${esc(fmtWhen(view.scanned_at))} <button class="linkbtn" onclick="returnToLive()">Return to live</button></div>`:"";
-  p.innerHTML=banner+({active:panelFaults("active"),historical:panelFaults("historical"),healthy:panelHealthy(),unreachable:panelUnreachable(),history:panelHistory(),log:panelLog(),tools:panelTools()}[cur]||"");
+  const card=(cur==="active"||cur==="historical"||cur==="healthy")?batteryCard():"";
+  p.innerHTML=banner+card+({active:panelFaults("active"),historical:panelFaults("historical"),healthy:panelHealthy(),unreachable:panelUnreachable(),history:panelHistory(),log:panelLog(),tools:panelTools()}[cur]||"");
 }
 const isActive=c=>c.failing_now;
 const isHistFault=c=>!c.failing_now && c.tier!=="comm";

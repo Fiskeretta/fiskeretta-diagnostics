@@ -136,17 +136,22 @@ async def build_scan_result(session, log=None, progress=None) -> dict:
     report = await uds.read_all_dtcs(session, log=None, targets=targets, progress=progress)
     result = build_from_report(report, vehicle, labels=labels, not_reached_list=registry.not_reached())
 
-    # HV state of charge (BMS 0x7E1 DID 0x2050) — shown in the header. Best-effort:
-    # a no-answer or error must never fail the scan.
+    # HV-battery panel (BMS 0x7E1: SoC, pack voltage, temps, cells) — SoC drives the
+    # header bar, the rest the battery card. Best-effort: never fail the scan on it.
     try:
-        soc = await uds.read_soc(session, log=None)
+        batt = await uds.read_battery(session, log=None)
+        soc = batt.pop("soc", None)
         if soc is not None:
             result["soc"] = soc
             if log:
                 log(f"HV State of Charge: {soc}%")
+        if batt:
+            result["battery"] = batt
+            if log and batt.get("pack_v") is not None:
+                log(f"Pack voltage: {batt['pack_v']} V")
     except Exception as exc:
         if log:
-            log(f"SoC read skipped: {exc}")
+            log(f"Battery read skipped: {exc}")
 
     s = result["summary"]
     if log:

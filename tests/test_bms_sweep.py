@@ -105,3 +105,25 @@ def test_read_soc_one_shot():
 
 def test_read_soc_no_answer_returns_none():
     assert asyncio.run(uds.read_soc(FakeSession({}))) is None
+
+
+def test_pack_voltage_decodes():
+    d = bms_signals.decode(0x2003, bytes.fromhex("101538FFFFFF"))
+    assert d == {"name": "HV Pack voltage", "value": 411.7, "unit": "V"}
+
+
+def test_read_battery_panel():
+    # only some panel DIDs answer; the rest are skipped cleanly.
+    s = FakeSession({
+        "222050": "62 20 50 03 20",              # SoC 80.0%
+        "222003": "62 20 03 10 15 38 FF FF FF",  # pack 411.7 V (leading u16)
+        "222089": "62 20 89 08 B9",              # temp 22.3 C
+        "222094": "62 20 94 08 C3",              # temp 22.4 C
+        "222107": "62 21 07 10 19",              # cell 4121 mV
+        "222138": "62 21 38 0F B7",              # cell 4023 mV
+    })
+    b = asyncio.run(uds.read_battery(s))
+    assert b["soc"] == 80.0
+    assert b["pack_v"] == 411.7
+    assert (b["cell_max_mv"], b["cell_min_mv"], b["cell_spread_mv"]) == (4121, 4023, 98)
+    assert (b["temp_max_c"], b["temp_min_c"]) == (22.4, 22.3)
